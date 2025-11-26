@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Flow Workspace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo">Team Flow</div>
+        <nav class="main-menu" id="main-menu">
+                    <a href="#" data-app="dashboard"><i class="i-dash fa-gauge"></i> Dashboard</a>
+                    <a href="#" data-app="cliq" class="active"><i class="i-cliq fa-comment-dots"></i> Cliq</a>
+                        <a href="#" data-app="mail"><i class="i-mail fa-envelope"></i> Mail</a>
+                        <a href="#" data-app="meeting"><i class="i-meet fa-handshake"></i> Meetings</a>
+                        <a href="#" data-app="sheet"><i class="i-sheet fa-table"></i> Sheet</a>
+                        <a href="#" data-app="show"><i class="i-show fa-network-wired"></i> Show</a>
+                        <a href="#" data-app="connect"><i class="i-connect fa-plug"></i> Connect</a>
+                        <a href="#" data-app="workdrive"><i class="i-drive fa-briefcase"></i> WorkDrive</a>
+        </nav>
+        <div style="margin-left:auto;display:flex;gap:12px;align-items:center">
+            <button id="new-item" class="px-3 py-1 text-white bg-blue-600 rounded-md">+ New</button>
+            <div class="avatar">AK</div>
+        </div>
+    </header>
+
+    <main class="workspace" id="workspace-content">
+        <!-- Dashboard: 3-column layout (default Cliq view) -->
+    <div class="dashboard-layout tf-app" id="dashboard-view">
+            <div class="column left-col">
+        <div class="card tf-card mail-card">
+          <div class="card-header tf-card__header"><i class="i-mail fa-envelope text-red-500"></i><h3>Mail Inbox (3)</h3><a href="#" class="ml-auto text-sm text-blue-600">View All</a></div>
+                    <div class="email-list">
+                        <div class="email-item flex justify-between items-center">
+                            <div><strong>Aishu</strong> <small class="text-muted">5m ago</small></div>
+                            <div class="text-sm font-semibold truncate">Re: Project Scope Finalization - Urgent check!</div>
+                        </div>
+                        <div class="email-item flex justify-between items-center mt-3">
+                            <div><strong>System Alert</strong> <small class="text-muted">2h ago</small></div>
+                            <div class="text-sm font-semibold truncate">Vault backup completed successfully.</div>
+                        </div>
+                        <div class="email-item flex justify-between items-center mt-3">
+                            <div><strong>Marketing Team</strong> <small class="text-muted">Yesterday</small></div>
+                            <div class="text-sm font-semibold truncate">Q3 Performance Report is ready.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card tf-card">
+                  <div class="card-header tf-card__header"><i class="i-file fa-file-lines text-green-500"></i><h3>Recent Documents</h3><a href="#" class="ml-auto text-sm text-blue-600">New Doc</a></div>
+                    <ul class="text-sm">
+                        <li><a href="#">Draft: Annual Strategy 2025.docx</a></li>
+                        <li><a href="#">Meeting Notes: API Integration.docx</a></li>
+                        <li><a href="#">HR Policy Update v2.docx</a></li>
+                    </ul>
+                </div>
+
+                <div class="card tf-card">
+                  <div class="flex justify-between items-center">
+                    <div class="text-sm text-muted">Workspace Status</div>
+                    <div class="text-sm text-green-600 font-semibold">Connected</div>
+                  </div>
+                </div>
+            </div>
+
+            <div class="column middle-col">
+                <div class="card tf-card cliq-card">
+                  <div class="card-header tf-card__header"><i class="i-cliq fa-comment-dots text-yellow-500"></i><h3>Cliq — Team Messages</h3><span class="ml-auto text-sm text-muted cursor-pointer">New Chat</span></div>
+                    <div class="cliq-tabs" id="cliq-tabs">
+                        <a href="#" data-tab="followup" class="active">Follow-up</a>
+                        <a href="#" data-tab="important">Important</a>
+                        <a href="#" data-tab="todo">Todo</a>
+                    </div>
+                    <div class="cliq-list" id="cliq-list-content">
+                        <div class="cliq-item" data-tab-content="followup"><i class="i-arrow fa-arrow-right"></i><div class="cliq-item-text">Final check on the server migration scripts.<small>From: Sarah K | 2m ago</small></div></div>
+                        <div class="cliq-item" data-tab-content="followup"><i class="i-arrow fa-arrow-right"></i><div class="cliq-item-text">Need approval for the Q4 budget proposal.<small>From: Finance Bot | 1hr ago</small></div></div>
+                        <div class="cliq-item" data-tab-content="important" style="display:none"><i class="i-exclaim fa-exclamation-triangle text-red-500"></i><div class="cliq-item-text">Urgent: Production deployment issue detected!<small>Team Lead | Now</small></div></div>
+                        <div class="cliq-item" data-tab-content="todo" style="display:none"><i class="i-clip fa-clipboard-check text-green-500"></i><div class="cliq-item-text">Remember to update client presentation.<small>Self Note | 3hr ago</small></div></div>
+                    </div>
+                </div>
+
+                <div class="card tf-card calendar-card">
+                  <div class="card-header tf-card__header"><i class="i-calendar fa-calendar-alt text-blue-500"></i><h3>Upcoming Meetings</h3><a href="#" class="ml-auto text-sm text-blue-600">Schedule</a></div>
+                    <ul class="text-sm">
+                        <li class="meeting-item"><div><strong>10:00 AM - Sprint Planning</strong><div class="text-muted">Virtual — 45 min</div></div><button class="px-3 py-1 bg-green-500 text-white rounded-md join-btn">Join</button></li>
+                        <li class="meeting-item"><div><strong>2:30 PM - Client Demo</strong><div class="text-muted">Zoom — 1 hr</div></div><button class="px-3 py-1 bg-green-500 text-white rounded-md join-btn">Join</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="column right-col">
+                <div class="card tf-card workdrive-card">
+                  <div class="card-header tf-card__header"><i class="i-drive fa-briefcase text-orange-500"></i><h3>WorkDrive Activity</h3><a href="#" class="ml-auto text-sm text-blue-600">See All</a></div>
+                    <ul class="text-sm">
+                        <li class="flex justify-between"><span><i class="i-upload fa-upload text-green-500 mr-2"></i>Q2 Report Uploaded</span><small class="text-muted">10m ago</small></li>
+                        <li class="flex justify-between mt-2"><span><i class="i-sign fa-file-signature text-blue-500 mr-2"></i>Proposal Edited</span><small class="text-muted">1hr ago</small></li>
+                        <li class="flex justify-between mt-2"><span><i class="i-share fa-share-alt text-purple-500 mr-2"></i>Folder Shared</span><small class="text-muted">Yesterday</small></li>
+                    </ul>
+                </div>
+
+                <div class="card tf-card connect-card">
+                  <div class="card-header tf-card__header"><i class="i-users fa-users text-purple-500"></i><h3>Connect — Team Feed</h3><a href="#" class="ml-auto text-sm text-blue-600">Post Update</a></div>
+                    <div>
+                        <textarea id="connect-input" class="connect-post" rows="3" placeholder="Share an update with your team"></textarea>
+                        <div style="display:flex;justify-content:flex-end;margin-top:8px"><button id="connect-post" class="px-4 py-1 bg-purple-600 text-white rounded-md">Post</button></div>
+                        <div id="connect-feed" style="margin-top:12px"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
